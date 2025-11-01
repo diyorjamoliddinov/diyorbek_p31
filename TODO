@@ -1,0 +1,106 @@
+
+
+
+# Task
+0. alembic async + base modellar yozamiz +
+1. Tag modeli yozish +
+2. register (password argon2)+, login apilarini chiqarish +
+3. get-me apisini chiqarish +
+4. User bilan problem modelini togrilash +
+5. flake8+, isort+
+6. faker generating data +
+data seed fixtures [20tadan] (initial data) +
+
+8. crud amallari adminka orqali +
+9. first_name, last_name change api +
+10. universal pagination, search, filter, order by
+
+
+# Homework
+0. register qilgandan, pochtaga xabar borishi (verify link kelishi kerak pochtaga)
+1. submission ni fixtures ga qoshish
+2. submission api listini chiqarish (pagination va filter boyicha)
+3. api/v1/problemset/two-sum/submit
+a, b = map(int, input().split())
+print(a + b)
+
+checker - (crun orqali kodlarni run qilish tekshirish)
+
+
+
+
+nginx, apache, haproxy
+nginx - webserver
+
+basic - service file, django, postgres
+docker -
+
+
+
+github cicd
+
+
+
+deployment
+
+1. install nginx
+2. projectni /var/www/fastapi_p31
+3. postgresni setup qilish
+    - docker
+    - postgresni ozini ornatish
+4. venv, project check
+5. service file yozish (/etc/systemd/system/fastapi_p31.service)
+[Unit]
+Description=FastAPI
+After=network.target
+
+[Service]
+WorkingDirectory=/var/www/fastapi_p31
+ExecStart=/snap/bin/uv run uvicorn main:app --host 0 --port 8000 --workers 1
+
+[Install]
+WantedBy=multi-user.target
+
+
+6. /etc/nginx/sites-available/fastapi_p31
+ln -s /etc/nginx/sites-available/fastapi_p31 /etc/nginx/sites-enabled/fastapi_p31
+server {
+    listen 80;
+    server_name xolmomin.fil.uz;
+
+    location /.well-known/acme-challenge/ {
+        root /var/www/html;
+    }
+
+    location / {
+        proxy_pass http://127.0.0.1:8000;
+
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+}
+
+7. ssl qoyish certbot
+certbot --nginx -d xolmomin.fil.uz
+
+
+
+
+service commands
+
+systemctl enable service_name
+systemctl start service_name
+
+systemctl stop service_name
+systemctl status service_name
+systemctl restart service_name
+
+
+
+
+journalctl -u
+
+
